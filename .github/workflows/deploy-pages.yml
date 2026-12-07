@@ -36,8 +36,6 @@ jobs:
       - name: Setup Pages
         id: pages
         uses: actions/configure-pages@v6
-        with:
-          enablement: true
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
       - name: Build static site for GitHub Pages

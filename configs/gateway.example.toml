@@ -1,0 +1,41 @@
+# Example Gateway v2 configuration for Venice AI ($DIEM) + LongMemEval-V2 grading.
+#
+# Run locally:
+#   export VENICE_API_KEY=...
+#   membench gateway serve --config configs/gateway.example.toml
+#
+# Run as Notary Gateway (enforces linear conversation chains + Ed25519-signed tokens):
+#   Set mode = "notary" below.
+
+[gateway]
+mode = "local"                     # "local" | "notary"
+self_hosts = ["gateway", "127.0.0.1"]
+max_body_bytes = 67108864          # 64 MiB (LME-V2 reader requests carry inline screenshots)
+max_stored_bytes_per_session = 268435456
+max_output_tokens = 20000
+require_stream_usage = true
+prices_file = "prices.example.toml"
+
+# Includes LME-V2 reader (top_k) and judge (reasoning_effort) parameters.
+extra_chat_params = [
+  "max_tokens",
+  "temperature",
+  "top_p",
+  "seed",
+  "stop",
+  "tool_choice",
+  "parallel_tool_calls",
+  "response_format",
+  "top_k",
+  "reasoning_effort",
+]
+
+[upstreams.venice-main]
+provider = "venice"
+base_url = "https://api.venice.ai/api/v1"
+secret_env = "VENICE_API_KEY"
+wallet_id = "venice-main"
+daily_diem_limit = 5.0             # Cap below your Venice key's own epoch DIEM limit
+daily_usd_limit = 0.0              # Never spill over to USD
+safety_margin = 0.85               # Reserve up to 85% of epoch allowance
+timeout_seconds = 600.0

@@ -1,0 +1,47 @@
+{
+  "attach": [
+    "files",
+    "context"
+  ],
+  "calls_model": false,
+  "description": "The agent keeps /memlab/memory/NOTES.md, loaded at the start of every session",
+  "family": "notes",
+  "harnesses": [
+    "pi",
+    "scripted"
+  ],
+  "leaderboard_rows": [
+    {
+      "accuracy": 1.0,
+      "benchmark": "lme2",
+      "budget_exceeded_trials": 0,
+      "cache_hit_ratio": 0.0,
+      "comparable_to_upstream": 0,
+      "condition": "notes",
+      "correct_trials": 3,
+      "graded_trials": 3,
+      "grader_errors": 0,
+      "harness": "scripted",
+      "mean_diem": 0.011000000000000001,
+      "mean_memory_bytes": 199.66666666666666,
+      "mean_tokens": 864.0,
+      "memsys_family": "notes",
+      "memsys_name": "notes",
+      "model": "z-ai-glm-5-3-flash",
+      "probe_harness": "scripted",
+      "sum_agent_diem": 0.033,
+      "sum_grader_diem": 0.007,
+      "sum_memory_diem": 0.0,
+      "total_trials": 3,
+      "valid_outputs": 3,
+      "variant": "mem",
+      "verification_tier": "Self-Reported",
+      "waiting_trials": 0
+    }
+  ],
+  "license": "MIT",
+  "name": "notes",
+  "needs": [],
+  "tree_hash": "af072055e44efd04dbd794486226529fc48605dec71cd9d29be5b0f031eeb945",
+  "upstream": {}
+}

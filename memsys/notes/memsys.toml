@@ -1,0 +1,15 @@
+name = "notes"
+family = "notes"
+description = "The agent keeps /memlab/memory/NOTES.md, loaded at the start of every session"
+license = "MIT"
+attach = ["files", "context"]
+needs = []
+calls_model = false
+
+[harness.pi]
+append_system_prompt = "pi/prompt.md"
+agents_md = "NOTES.md"
+
+[harness.scripted]
+append_system_prompt = "pi/prompt.md"
+agents_md = "NOTES.md"

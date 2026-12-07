@@ -1,0 +1,38 @@
+# UniiChat's memory (github.com/VictorTaelin/UniiChat), run from its own code: the
+# vendored upstream Memory.ts keeps every message and grows a binary tree of one-line
+# summaries over them; each session's first message shows the agent a view of the whole
+# chat (recent messages one line each, older ones merged), and the agent opens any line
+# with the zoom tool. Summaries are written by the model, through the gateway, with the
+# memory's own token. See README.md here for how the parts fit.
+name = "uniichat"
+family = "uniichat"
+license = "Apache-2.0"
+description = "UniiChat's memory tree: every message kept, summarized into one-line nodes merged in pairs; a view of the whole chat each session, zoom to open a line"
+attach = ["context", "tools", "lifecycle"]
+needs = ["bun"]
+calls_model = true
+
+[upstream]
+source = "github.com/VictorTaelin/UniiChat"
+snapshot = "uniichat-main.zip (commit 0500bf6a8ea4bf0ce047488562022b1b6532cc30), uploaded by the person 2026-11-23"
+license = "Apache-2.0"
+
+[params]
+# Bytes of view past which the view's oldest lines are merged down to half (upstream's
+# HIGH; its compactions see high / 4, upstream's SEEN). Smaller values make merges
+# happen in short scenarios; set at run time, no code is changed (PROVENANCE.md).
+high = 128000
+settle_timeout_sec = 600
+
+[harness.pi]
+extensions = ["pi/extension.ts"]
+append_system_prompt = "pi/prompt.md"
+agents_md = ""
+
+# BUN_RUNTIME_TRANSPILER_CACHE_PATH=0: no transpiler cache under $HOME (state outside
+# the memory folder, kept between sessions); the host inherits it from --start.
+[lifecycle]
+start  = "BUN_RUNTIME_TRANSPILER_CACHE_PATH=0 bun host/main.ts --start"
+settle = "BUN_RUNTIME_TRANSPILER_CACHE_PATH=0 bun host/main.ts --settle"
+export = "BUN_RUNTIME_TRANSPILER_CACHE_PATH=0 bun host/main.ts --export"
+stop   = "BUN_RUNTIME_TRANSPILER_CACHE_PATH=0 bun host/main.ts --stop"

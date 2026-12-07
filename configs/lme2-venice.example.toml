@@ -1,0 +1,40 @@
+# Example LongMemEval-V2 batch config for Pi + Venice ($DIEM) + Allowance Scheduler.
+#
+# Quick flow:
+#   1. export VENICE_API_KEY=...
+#   2. membench gateway serve --config configs/gateway.example.toml
+#   3. membench lme2 synth --out ~/membench-home/data-packs/lme2-synth   (or `lme2 subset`)
+#   4. membench batch launch configs/lme2-venice.example.toml --dry-run
+#   5. membench batch launch configs/lme2-venice.example.toml
+#   6. membench lme2 grade --batch <batch_id> --data-root <pack> --reader-model qwen3-5-35b-a3b --judge-model openai-gpt-52
+
+name = "lme2-venice"
+benchmark = "lme2"
+data_pack = "~/membench-home/data-packs/lme2-synth"
+variant = "mem"                     # "mem" (trajectories removed at probe) | "raw" (Codex ceiling)
+tier = "small"
+conditions = ["none", "notes", "uniichat"]
+attempts = 1
+harness = "pi"
+sandbox = "docker"
+docker_image = "membench-pi:1.5.2"
+
+[model]
+upstream = "venice-main"
+wallet_id = "venice-main"
+id = "z-ai-glm-5-3-flash"
+context_window = 128000
+max_tokens = 16384
+
+[gateway]
+data_address = "127.0.0.1:8787"
+control_url = "http://127.0.0.1:8788"
+
+[budget]
+daily_diem_allowance = 5.0
+safety_margin = 0.85
+per_question_max_cost_usd = 0.50    # Fixed per-question accuracy-cost budget cap
+max_cost_usd = 4.0
+
+[lme2]
+session_bytes = 200000

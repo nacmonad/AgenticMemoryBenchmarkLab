@@ -1,0 +1,41 @@
+{
+  "allocation_buckets": [
+    {
+      "name": "Standard Official Queue",
+      "purpose": "Equal-allocation ranked evaluations across approved memory systems",
+      "share_pct": 70
+    },
+    {
+      "name": "Validation & Drift Guards",
+      "purpose": "Random validator re-runs + daily reference drift cells",
+      "share_pct": 15
+    },
+    {
+      "name": "Contributor & Researcher Quota",
+      "purpose": "Proportional DIEM-day compute for custom ablations & new benchmarks",
+      "share_pct": 15
+    }
+  ],
+  "contracts": {
+    "diem_token": "0xF4d97F2da56e8c3098f3a8D538DB630A2606a024",
+    "vault_status": "Stage 1 Active (Zero-Custody Delegated Keys) / Stage 2 Base ERC-4626 Vault Planned",
+    "venice_staking": "0x321b7ff75154472B18EDb199033fF4D116F340Ff",
+    "vvv_token": "0xacfE6019Ed1A7Dc6f7B508C02d1b04ec88cC21bf"
+  },
+  "daily_pool_capacity_diem": 25.0,
+  "generated_at": "2026-12-07T19:28:05.804570Z",
+  "network": "Base",
+  "total_observed_diem_spent": 0.08,
+  "total_observed_requests": 47,
+  "wallet_epochs": [
+    {
+      "epoch_id": "2026-12-07",
+      "request_count": 47,
+      "reserved_diem": 0.0,
+      "reserved_usd": 0.0,
+      "spent_diem": 0.08000000000000004,
+      "spent_usd": 0.0,
+      "wallet_id": "venice-main"
+    }
+  ]
+}

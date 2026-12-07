@@ -1,0 +1,19 @@
+{
+  "attach": [
+    "files",
+    "context"
+  ],
+  "calls_model": false,
+  "description": "Ceiling: scenario oracle text placed fresh in /memlab/memory/NOTES.md before every session",
+  "family": "oracle",
+  "harnesses": [
+    "pi",
+    "scripted"
+  ],
+  "leaderboard_rows": [],
+  "license": "MIT",
+  "name": "oracle",
+  "needs": [],
+  "tree_hash": "039be402aa35dfe9da99cb027274bd098596192c8b6601add6df15910650d1ba",
+  "upstream": {}
+}

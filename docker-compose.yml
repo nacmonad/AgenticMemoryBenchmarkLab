@@ -1,0 +1,88 @@
+# Minimal production/E2E stack: 1 Stateless Gateway + 1 Worker + 1 Public Next.js UI.
+#
+# Quick start:
+#   1. cp .env.example .env  (set VENICE_API_KEY and MEMBENCH_GATEWAY_ADMIN_KEY)
+#   2. docker build -t membench-pi:1.5.2 src/membench/sandbox/docker
+#   3. docker compose up -d gateway web
+#   4. docker compose run --rm worker lme2 synth --out /data/data-packs/lme2-synth
+#   5. docker compose run --rm worker batch launch /app/configs/lme2-venice.example.toml --home /data
+#   6. docker compose run --rm worker index --rebuild --home /data --export-public /public-data
+
+services:
+  gateway:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.runtime
+    container_name: membench-gateway
+    command:
+      - gateway
+      - serve
+      - --config
+      - /app/configs/gateway.example.toml
+      - --home
+      - /data
+      - --data-host
+      - 0.0.0.0
+      - --data-port
+      - "8787"
+      - --control-host
+      - 0.0.0.0
+      - --control-port
+      - "8788"
+      - --unsafe-control-host
+    environment:
+      VENICE_API_KEY: ${VENICE_API_KEY:-}
+      MEMBENCH_GATEWAY_ADMIN_KEY: ${MEMBENCH_GATEWAY_ADMIN_KEY:-mbk_local_dev_change_me}
+      MEMBENCH_HOME: /data
+    ports:
+      - "127.0.0.1:8787:8787"
+    volumes:
+      - membench-data:/data
+      - ./configs:/app/configs:ro
+    networks:
+      - membench-net
+    restart: unless-stopped
+
+  worker:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.runtime
+    container_name: membench-worker
+    depends_on:
+      - gateway
+    environment:
+      MEMBENCH_GATEWAY_ADMIN_KEY: ${MEMBENCH_GATEWAY_ADMIN_KEY:-mbk_local_dev_change_me}
+      MEMBENCH_HOME: /data
+    volumes:
+      - membench-data:/data
+      - public-data:/public-data
+      - ./configs:/app/configs:ro
+      - ./memsys:/app/memsys:ro
+      # Allows worker to spawn isolated --network=none membench-pi:1.5.2 containers
+      - /var/run/docker.sock:/var/run/docker.sock
+    networks:
+      - membench-net
+    entrypoint: ["sleep", "infinity"]
+
+  web:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.web
+    container_name: membench-web
+    ports:
+      - "3000:3000"
+    environment:
+      PUBLIC_DATA_DIR: /public-data
+    volumes:
+      - public-data:/public-data:ro
+    networks:
+      - membench-net
+    restart: unless-stopped
+
+volumes:
+  membench-data:
+  public-data:
+
+networks:
+  membench-net:
+    driver: bridge

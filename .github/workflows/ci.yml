@@ -10,12 +10,13 @@ jobs:
     name: Python 3.12 (lint, memsys validate, pytest)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: astral-sh/setup-uv@v5
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10
         with:
           python-version: "3.12"
       - name: Install dependencies
         run: |
+          uv python install 3.12
           uv venv .venv --python 3.12
           uv pip install --python .venv/bin/python -e ".[test,dev]"
       - name: Lint (ruff)
@@ -32,11 +33,11 @@ jobs:
       run:
         working-directory: web
     steps:
-      - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
         with:
           version: 10
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: "22"
           cache: pnpm

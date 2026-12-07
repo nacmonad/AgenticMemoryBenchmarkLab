@@ -1,0 +1,53 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  python:
+    name: Python 3.12 (lint, memsys validate, pytest)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: |
+          uv venv .venv --python 3.12
+          uv pip install --python .venv/bin/python -e ".[test,dev]"
+      - name: Lint (ruff)
+        run: .venv/bin/ruff check src tests
+      - name: Validate memsys plugins
+        run: .venv/bin/membench memsys validate --all
+      - name: Run unit, integration, and offline E2E tests
+        run: .venv/bin/pytest -v
+
+  web:
+    name: Next.js Web UI (typecheck + standalone & static build)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: pnpm
+          cache-dependency-path: web/pnpm-lock.yaml
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Typecheck
+        run: pnpm typecheck
+      - name: Build (Docker standalone mode)
+        run: pnpm build
+      - name: Build (GitHub Pages static export mode)
+        env:
+          NEXT_EXPORT: "1"
+        run: pnpm build

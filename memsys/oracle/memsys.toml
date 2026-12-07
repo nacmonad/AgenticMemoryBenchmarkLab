@@ -1,0 +1,15 @@
+name = "oracle"
+family = "oracle"
+description = "Ceiling: scenario oracle text placed fresh in /memlab/memory/NOTES.md before every session"
+license = "MIT"
+attach = ["files", "context"]
+needs = []
+calls_model = false
+
+[harness.pi]
+append_system_prompt = "pi/prompt.md"
+agents_md = "NOTES.md"
+
+[harness.scripted]
+append_system_prompt = "pi/prompt.md"
+agents_md = "NOTES.md"

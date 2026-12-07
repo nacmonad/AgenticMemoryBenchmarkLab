@@ -1,0 +1,52 @@
+# Local reference material (v1 prototype, upstream zips, turn6 logs)
+reference/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+dist/
+build/
+
+# Node / Next.js Web UI
+node_modules/
+web/node_modules/
+web/.next/
+web/out/
+web/dist/
+web/.vite/
+web/next-env.d.ts
+*.tsbuildinfo
+
+# Secrets & Environment
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+
+# Runtime Lab Home, Databases & Downloaded Datasets
+*.sqlite
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite.tmp
+membench-home/
+data-packs/
+_materialized/
+*.part
+
+# Foundry / Smart Contracts (Stage 2)
+contracts/out/
+contracts/cache/
+contracts/broadcast/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

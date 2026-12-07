@@ -1,0 +1,13 @@
+name = "none"
+family = "none"
+description = "Floor: no memory; a neutral instruction of the same length as the notes prompt"
+license = "MIT"
+attach = []
+needs = []
+calls_model = false
+
+[harness.pi]
+append_system_prompt = "pi/prompt.md"
+
+[harness.scripted]
+append_system_prompt = "pi/prompt.md"

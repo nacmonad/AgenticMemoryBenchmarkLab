@@ -1,0 +1,25 @@
+{
+  "attach": [
+    "context",
+    "tools",
+    "lifecycle"
+  ],
+  "calls_model": true,
+  "description": "UniiChat's memory tree: every message kept, summarized into one-line nodes merged in pairs; a view of the whole chat each session, zoom to open a line",
+  "family": "uniichat",
+  "harnesses": [
+    "pi"
+  ],
+  "leaderboard_rows": [],
+  "license": "Apache-2.0",
+  "name": "uniichat",
+  "needs": [
+    "bun"
+  ],
+  "tree_hash": "c6352f1285516af06729b35f9250bf28b1c14a0fbcf281b10444189b479dbf73",
+  "upstream": {
+    "license": "Apache-2.0",
+    "snapshot": "uniichat-main.zip (commit 0500bf6a8ea4bf0ce047488562022b1b6532cc30), uploaded by the person 2026-11-23",
+    "source": "github.com/VictorTaelin/UniiChat"
+  }
+}

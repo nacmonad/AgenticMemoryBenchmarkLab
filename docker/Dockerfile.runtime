@@ -1,0 +1,27 @@
+# Shared Python 3.12 runtime image for Gateway v2 and Worker containers.
+FROM python:3.12-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    MEMBENCH_HOME=/data
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+      bash ca-certificates curl git tar bubblewrap \
+    && rm -rf /var/lib/apt/lists/*
+
+# Install Docker CLI only (for worker containers launching isolated membench-pi sandboxes)
+RUN curl -fsSL https://download.docker.com/linux/static/stable/x86_64/docker-27.5.1.tgz \
+    | tar -xz --strip-components=1 -C /usr/local/bin docker/docker \
+    && docker --version
+
+WORKDIR /app
+COPY pyproject.toml README.md ./
+COPY src/ ./src/
+COPY memsys/ ./memsys/
+COPY benchmarks/ ./benchmarks/
+COPY configs/ ./configs/
+
+RUN pip install --no-cache-dir -e ".[data]"
+
+RUN mkdir -p /data /public-data
+ENTRYPOINT ["membench"]

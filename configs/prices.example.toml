@@ -1,0 +1,22 @@
+# Versioned price sheet snapshot (USD/DIEM per 1M tokens).
+# Refresh live from Venice with:
+#   membench gateway snapshot-prices --out configs/prices.live.json
+version = "example-2026-12-07"
+
+[models."z-ai-glm-5-3-flash"]
+input_per_m = 0.10
+output_per_m = 0.40
+cache_read_per_m = 0.025
+prompt_floor_tokens = 1500
+
+[models."qwen3-5-35b-a3b"]
+input_per_m = 0.15
+output_per_m = 0.60
+cache_read_per_m = 0.0375
+prompt_floor_tokens = 1500
+
+[models."openai-gpt-52"]
+input_per_m = 2.50
+output_per_m = 10.00
+cache_read_per_m = 0.625
+prompt_floor_tokens = 1500
